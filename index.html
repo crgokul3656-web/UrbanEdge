@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>URBAN EDGE | Premium Men's Accessories</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Men's accessories, watches, belts, wallets, bracelets, luxury gifts" name="keywords">
+    <meta content="Urban Edge - Discover premium men's accessories crafted for the modern gentleman. Watches, leather wallets, bracelets, and more." name="description">
+
+    <!-- Favicon -->
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a1a2e'/%3E%3Ctext x='50' y='67' font-size='50' text-anchor='middle' fill='%23e6b422' font-family='Arial'%3EUE%3C/text%3E%3C/svg%3E" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap + Custom CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #e6b422;
+            --primary-dark: #1a1a2e;
+            --secondary-charcoal: #2c2c3a;
+            --accent-black: #0f0f1a;
+            --light-gray: #f8f9fa;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff;
+            color: #333;
+        }
+        .bg-dark-custom {
+            background-color: var(--primary-dark) !important;
+        }
+        .bg-primary-gold {
+            background-color: var(--primary-gold) !important;
+        }
+        .text-primary-gold {
+            color: var(--primary-gold) !important;
+        }
+        .btn-primary-gold {
+            background-color: var(--primary-gold);
+            border-color: var(--primary-gold);
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+        .btn-primary-gold:hover {
+            background-color: #d4a017;
+            border-color: #d4a017;
+            color: #0f0f1a;
+        }
+        .btn-outline-gold {
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-gold:hover {
+            background: var(--primary-gold);
+            color: #1a1a2e;
+        }
+        .navbar-light .navbar-nav .nav-link {
+            color: #2c2c3a;
+            font-weight: 500;
+        }
+        .navbar-light .navbar-nav .nav-link:hover,
+        .navbar-light .navbar-nav .nav-link.active {
+            color: var(--primary-gold);
+        }
+        .jumbotron-hero {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1e1e2f 100%);
+            margin-bottom: 0;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            background: white;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+        }
+        .product-img {
+            height: 280px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-gold);
+            color: #1a1a2e;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            z-index: 2;
+        }
+        .price-tag {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+        .collection-banner {
+            background: linear-gradient(90deg, #1a1a2e 0%, #2c2c3a 100%);
+            border-radius: 20px;
+        }
+        .rating-stars {
+            color: var(--primary-gold);
+        }
+        
+        /* Cart Sidebar Styles */
+        .cart-icon-wrapper {
+            position: relative;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--primary-gold);
+            color: #1a1a2e;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 90vw;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+            z-index: 1100;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1099;
+            display: none;
+        }
+        .cart-overlay.open {
+            display: block;
+        }
+        .cart-header {
+            background: var(--primary-dark);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h4 {
+            margin: 0;
+        }
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart-item-details {
+            flex: 1;
+        }
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .cart-item-price {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .remove-item {
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: #f9f9f9;
+        }
+        .empty-cart-msg {
+            text-align: center;
+            color: #999;
+            padding: 40px 20px;
+        }
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 20px;
+            background: var(--primary-dark);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            z-index: 1200;
+            display: none;
+            animation: fadeInUp 0.3s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (max-width: 480px) {
+            .cart-sidebar { width: 100%; right: -100%; }
+            .hero-title { font-size: 2.4rem; }
+        }
+        #mainHeader {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+/* Prevent content hiding under navbar */
+body {
+    padding-top: 120px; /* adjust if needed */
+}
+    </style>
+</head>
+<body>
+    <div id="mainHeader">
+
+    <!-- Topbar -->
+    <div class="container-fluid bg-dark-custom ">
+        <div class="row py-2 px-lg-5">
+            <div class="col-lg-6 text-center text-lg-left mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center text-white">
+                    <small><i class="fa fa-phone-alt mr-2"></i>+1 888 405 7799</small>
+                    <small class="px-3">|</small>
+                    <small><i class="fa fa-envelope mr-2"></i>urban@urbanedge.com</small>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center text-lg-right">
+                <div class="d-inline-flex align-items-center">
+                    <a class="text-white px-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="text-white px-2" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="text-white px-2" href="#"><i class="fab fa-instagram"></i></a>
+                    <a class="text-white px-2" href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar with Cart Icon -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 px-lg-5 shadow-sm " >
+            <a href="#" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 display-5 text-uppercase" style="color: #1a1a2e;"><i class="fa fa-gem mr-2 text-primary-gold"></i>Urban<span style="color:#e6b422;">Edge</span></h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav m-auto py-0">
+                    <a href="#" class="nav-item nav-link active">Home</a>
+                    <a href="#watches" class="nav-item nav-link">Watches</a>
+                    <a href="#accessories" class="nav-item nav-link">Accessories</a>
+                    <a href="#contact" class="nav-item nav-link">Contact</a>
+                </div>
+               
+                <div class="cart-icon-wrapper" id="cartIconBtn">
+                    <i class="fas fa-shopping-cart fa-2x" style="color: #1a1a2e;"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="mr-4" style="cursor:pointer;" data-toggle="modal" data-target="#loginModal">
+    <i class="fas fa-user fa-2x" style="color: #1a1a2e; padding: 20px;"></i>
+</div>
+            </div>
+        </nav>
+    </div>
+    
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h4><i class="fas fa-shopping-bag mr-2"></i>Your Cart</h4>
+            <button class="close-cart" id="closeCartBtn">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <div class="empty-cart-msg">Your cart is empty</div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="d-flex justify-content-between mb-3">
+                <strong>Subtotal:</strong>
+                <strong id="cartTotal">$0</strong>
+            </div>
+            <button class="btn btn-primary-gold w-100 rounded-pill" id="checkoutBtn">Proceed to Checkout</button>
+            <p class="small text-muted text-center mt-2 mb-0">Free shipping on orders over $100</p>
+        </div>
+    </div>
+
+</div>
+    <!-- Hero Header -->
+    <div class="jumbotron jumbotron-hero mb-5">
+        <div class="container text-center py-5">
+            <h6 class="text-primary-gold text-uppercase font-weight-bold">Elevate Your Style</h6>
+            <h1 class="text-white display-3 mb-3 hero-title">Men's Premium Accessories</h1>
+            <p class="text-white-50 hero-subtitle mb-4">Discover handcrafted leather, timeless watches & modern essentials.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#featured" class="btn btn-primary-gold py-3 px-5 font-weight-bold rounded-pill">Shop Collection</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Products Section -->
+    <div class="container-fluid py-5" id="featured">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h6 class="text-primary-gold text-uppercase font-weight-bold">Crafted For Gentlemen</h6>
+                    <h1 class="mb-3">Timeless Elegance <br>Modern Edge</h1>
+                    <p class="mb-4">Urban Edge brings together heritage craftsmanship and contemporary design. Each piece is built for the man who values distinction.</p>
+                    <ul class="list-inline">
+                        <li><h6><i class="fas fa-check-circle text-primary-gold mr-2"></i>100% Genuine Leather</h6></li>
+                        <li><h6><i class="fas fa-check-circle text-primary-gold mr-2"></i>Swiss Movement Watches</h6></li>
+                        <li><h6><i class="fas fa-check-circle text-primary-gold mr-2"></i>Lifetime Warranty on Select Items</h6></li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <img class="img-fluid rounded-lg shadow-lg" src="img/stylist1.webp" alt="Premium men's accessories collection">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="container-fluid py-5 bg-light" id="watches">
+        <div class="container">
+            <div class="text-center pb-4">
+                <h6 class="text-primary-gold text-uppercase font-weight-bold">Editor's Pick</h6>
+                <h1 class="mb-4">Best Sellers & New Arrivals</h1>
+            </div>
+            <div class="row" id="productsGrid">
+                <!-- Products will be injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container-fluid my-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <img class="img-fluid rounded-lg shadow" src="img/chains.jpg" alt="Handcrafted leather workshop">
+                </div>
+                <div class="col-lg-7">
+                    <h6 class="text-primary-gold text-uppercase font-weight-bold">Superior Craftsmanship</h6>
+                    <h1 class="mb-4">wallet chain, pants chain, or jean chain</h1>
+                    <p>The chain worn on pants is most commonly called a wallet chain, pants chain, or jean chain. Originally popularized by 1950s biker culture to secure wallets while riding, these chains attach to a belt loop, often serving as both a functional accessory for keys and a punk or hip-hop fashion statement..</p>
+                    <ul class="list-inline">
+                        <li><h6><i class="fas fa-trophy text-primary-gold mr-3"></i>Premium Materials & Eco-leather</h6></li>
+                        <li><h6><i class="fas fa-shipping-fast text-primary-gold mr-3"></i>Express Worldwide Delivery</h6></li>
+                        <li><h6><i class="fas fa-headset text-primary-gold mr-3"></i>24/7 Style Concierge</h6></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessories Category Row -->
+    <div class="container-fluid py-5 bg-light" id="accessories">
+        <div class="container">
+            <div class="text-center pb-4">
+                <h6 class="text-primary-gold text-uppercase font-weight-bold">Complete The Look</h6>
+                <h1 class="mb-4">Essential Accessories</h1>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm h-100 text-center p-4">
+                        <i class="fas fa-clock fa-3x text-primary-gold mb-3"></i>
+                        <h4>Luxury Watches</h4>
+                        <p>Automatic movements, sapphire crystal, and elegant dials.</p>
+                        <a href="#watches" class="text-primary-gold font-weight-bold">Shop watches →</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm h-100 text-center p-4">
+                        <i class="fas fa-glasses fa-3x text-primary-gold mb-3"></i>
+                        <h4>Premium Sunglasses</h4>
+                        <p>Polarized lenses, lightweight titanium frames.</p>
+                        <a href="#watches" class="text-primary-gold font-weight-bold">Shop Sunglasses →</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm h-100 text-center p-4">
+                        <i class="fas fa-gem fa-3x text-primary-gold mb-3"></i>
+                        <h4>Fashion Chains</h4>
+                        <p>Sterling silver, stainless steel, gold finishes.</p>
+                        <a href="#watches" class="text-primary-gold font-weight-bold">Shop chains →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Limited Edition Banner -->
+    <div class="container-fluid my-5">
+        <div class="container collection-banner p-5 text-white">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3 class="text-primary-gold">Limited Edition Drop</h3>
+                    <h2 class="display-4">The Heritage Collection</h2>
+                    <p>Hand-stitched leather goods & mechanical watches. Only 500 pieces worldwide.</p>
+                    <a href="#" class="btn btn-primary-gold rounded-pill px-4 py-2">Reserve Yours →</a>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="fas fa-crown fa-5x text-primary-gold"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="text-center pb-4">
+                <h6 class="text-primary-gold text-uppercase font-weight-bold">Testimonials</h6>
+                <h1 class="mb-4">What Our Clients Say</h1>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card p-4 h-100 bg-light rounded-lg">
+                        <div class="d-flex align-items-center mb-3">
+                            <img class="rounded-circle mr-3" src="https://randomuser.me/api/portraits/men/32.jpg" width="50" height="50" alt="user">
+                            <div><h6 class="mb-0">Daniel Carter</h6><small>Verified Buyer</small></div>
+                        </div>
+                        <p class="mb-0">"The Apex watch is stunning — premium feel and compliments everywhere."</p>
+                        <div class="rating-stars mt-2">★★★★★</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card p-4 h-100 bg-light rounded-lg">
+                        <div class="d-flex align-items-center mb-3">
+                            <img class="rounded-circle mr-3" src="https://randomuser.me/api/portraits/women/68.jpg" width="50" height="50" alt="user">
+                            <div><h6 class="mb-0">Sophia Rivera</h6><small>Gift Buyer</small></div>
+                        </div>
+                        <p class="mb-0">"Bought the leather wallet for my husband, he absolutely loves it."</p>
+                        <div class="rating-stars mt-2">★★★★★</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card p-4 h-100 bg-light rounded-lg">
+                        <div class="d-flex align-items-center mb-3">
+                            <img class="rounded-circle mr-3" src="https://randomuser.me/api/portraits/men/45.jpg" width="50" height="50" alt="user">
+                            <div><h6 class="mb-0">James Whitmore</h6><small>Collector</small></div>
+                        </div>
+                        <p class="mb-0">"Titanium bracelet exceeded expectations. Great customer service."</p>
+                        <div class="rating-stars mt-2">★★★★☆</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="container-fluid bg-dark-custom text-white mt-5 py-5 px-sm-3 px-md-5" id="contact">
+        <div class="row pt-5">
+            <div class="col-lg-7 col-md-6">
+                <div class="row">
+                    <div class="col-md-6 mb-5">
+                        <h3 class="text-primary-gold mb-4">Urban Edge Atelier</h3>
+                        <p><i class="fa fa-map-marker-alt mr-2"></i>451 Fashion Ave, New York, NY 10001</p>
+                        <p><i class="fa fa-phone-alt mr-2"></i>+1 888 405 7799</p>
+                        <p><i class="fa fa-envelope mr-2"></i>hello@urbanedge.com</p>
+                    </div>
+                    <div class="col-md-6 mb-5">
+                        <h3 class="text-primary-gold mb-4">Quick Links</h3>
+                        <div class="d-flex flex-column">
+                            <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>New Arrivals</a>
+                            <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Gift Cards</a>
+                            <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Returns & Exchanges</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 col-md-6 mb-5">
+                <h3 class="text-primary-gold mb-4">Join The Inner Circle</h3>
+                <p>Subscribe for exclusive drops and style inspiration.</p>
+                <div class="input-group">
+                    <input type="text" class="form-control border-0" style="padding: 15px;" placeholder="Your Email Address">
+                    <div class="input-group-append">
+                        <button class="btn btn-primary-gold px-4">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-top border-secondary pt-4 mt-2 text-center">
+            <p class="mb-0 text-white-50">&copy; 2025 Urban Edge. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" style="position: fixed; bottom: 30px; right: 30px; background: var(--primary-gold); color: #1a1a2e; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastMsg">Item added to cart!</div>
+    <!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4" style="border-radius: 12px;">
+
+      <!-- Header -->
+      <div class="modal-header border-0">
+        <h5 class="modal-title font-weight-bold">Login</h5>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+
+  <!-- LOGIN FORM -->
+  <form id="loginForm">
+    <h5 class="text-center mb-3">Login</h5>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary-gold w-100 rounded-pill">
+      Login
+    </button>
+
+    <p class="text-center mt-3 mb-0 small">
+      Don't have an account? 
+      <a href="#" id="showRegister">Register</a>
+    </p>
+  </form>
+
+  <!-- REGISTER FORM -->
+  <form id="registerForm" style="display:none;">
+    <h5 class="text-center mb-3">Register</h5>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary-gold w-100 rounded-pill">
+      Register
+    </button>
+
+    <p class="text-center mt-3 mb-0 small">
+      Already have an account? 
+      <a href="#" id="showLogin">Login</a>
+    </p>
+  </form>
+
+</div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Product Database
+        const products = [
+            { id: 1, name: "Chronograph Watch", price: 249, oldPrice: 399, rating: 4.5, reviews: 128, image: " img/menswatch.jpg", badge: "Best Seller", desc: "Premium automatic chronograph, sapphire crystal." },
+            { id: 2, name: "Fashion Glasses", price: 79, oldPrice: null, rating: 5, reviews: 342, image: "img/sunglasses.webp", badge: null, desc: "Retro acetate frames, UV400 protection." },
+            { id: 3, name: "Stylish Chain", price: 129, oldPrice: null, rating: 4, reviews: 56, image: " img/chain.jpg", badge: "Exclusive", desc: "Stainless steel link chain, modern finish." },
+            { id: 4, name: "Fashion Rings", price: 59, oldPrice: 89, rating: 4.5, reviews: 204, image: " img/rings.jpg", badge: null, desc: "Matte black stainless steel rings." },
+            { id: 5, name: "Leather Wallet", price: 89, oldPrice: 129, rating: 4.8, reviews: 567, image: "img/wallet.webp", badge: "Handcrafted", desc: "Full-grain leather, RFID blocking." },
+            { id: 6, name: "Minimalist Bracelet", price: 49, oldPrice: 79, rating: 4.6, reviews: 312, image: "img/bracelet.webp", badge: null, desc: "Titanium bead bracelet, adjustable." }
+        ];
+
+        let cart = [];
+
+        // Helper: Get star rating HTML
+        function getStars(rating) {
+            const full = Math.floor(rating);
+            const half = rating % 1 !== 0;
+            let stars = '';
+            for (let i = 0; i < full; i++) stars += '<i class="fas fa-star"></i>';
+            if (half) stars += '<i class="fas fa-star-half-alt"></i>';
+            const empty = 5 - Math.ceil(rating);
+            for (let i = 0; i < empty; i++) stars += '<i class="far fa-star"></i>';
+            return stars;
+        }
+
+        // Render products to grid
+        function renderProducts() {
+            const container = document.getElementById('productsGrid');
+            container.innerHTML = products.map(p => `
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="product-card card h-100 position-relative">
+                        ${p.badge ? `<span class="category-badge">${p.badge}</span>` : ''}
+                        <img class="product-img card-img-top" src="${p.image}" alt="${p.name}">
+                        <div class="card-body">
+                            <h5 class="card-title font-weight-bold">${p.name}</h5>
+                            <div class="rating-stars mb-2">${getStars(p.rating)} <span class="text-muted">(${p.reviews})</span></div>
+                            <div><span class="price-tag">$${p.price}</span> ${p.oldPrice ? `<span class="old-price">$${p.oldPrice}</span>` : ''}</div>
+                            <p class="text-muted small mt-2">${p.desc}</p>
+                        </div>
+                        <div class="card-footer bg-white border-0 pb-3">
+                            <button class="btn btn-outline-gold w-100 rounded-pill add-to-cart-btn" data-id="${p.id}">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(btn.dataset.id);
+                    addToCart(id);
+                });
+            });
+        }
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`${product.name} added to cart!`);
+        }
+
+        // Update cart sidebar and count
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            const cartContainer = document.getElementById('cartItemsContainer');
+            const cartFooter = document.getElementById('cartFooter');
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<div class="empty-cart-msg">Your cart is empty</div>';
+                cartFooter.style.display = 'none';
+                return;
+            }
+            
+            cartFooter.style.display = 'block';
+            let subtotal = 0;
+            
+            cartContainer.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                return `
+                    <div class="cart-item" data-id="${item.id}">
+                        <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">$${item.price}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn dec-qty" data-id="${item.id}">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn inc-qty" data-id="${item.id}">+</button>
+                                <span class="remove-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i> Remove</span>
+                            </div>
+                        </div>
+                        <div><strong>$${itemTotal}</strong></div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('cartTotal').textContent = `$${subtotal}`;
+            
+            // Attach event listeners for quantity buttons
+            document.querySelectorAll('.dec-qty').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    const item = cart.find(i => i.id === id);
+                    if (item && item.quantity > 1) {
+                        item.quantity--;
+                    } else {
+                        cart = cart.filter(i => i.id !== id);
+                    }
+                    updateCartUI();
+                });
+            });
+            
+            document.querySelectorAll('.inc-qty').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    const item = cart.find(i => i.id === id);
+                    if (item) item.quantity++;
+                    updateCartUI();
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    cart = cart.filter(i => i.id !== id);
+                    updateCartUI();
+                });
+            });
+        }
+
+        // Cart sidebar controls
+        function openCart() {
+            document.getElementById('cartSidebar').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('open');
+        }
+        
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('open');
+        }
+        
+        function showToast(message) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+        
+        // Event listeners
+        document.getElementById('cartIconBtn').addEventListener('click', openCart);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        document.getElementById('cartOverlay').addEventListener('click', closeCart);
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length > 0) {
+                alert(`Order placed! Total: ${document.getElementById('cartTotal').innerText}. Thank you for shopping at Urban Edge.`);
+                cart = [];
+                updateCartUI();
+                closeCart();
+            } else {
+                alert('Your cart is empty.');
+            }
+        });
+        
+        // Smooth scroll & back to top
+        $(document).ready(function(){
+            $(".nav-link, .btn-primary-gold, .shop-now-btn").on('click', function(event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    var hash = this.hash;
+                    if($(hash).length) {
+                        $('html, body').animate({ scrollTop: $(hash).offset().top - 70 }, 800);
+                    }
+                }
+            });
+            
+            $('.back-to-top').click(function(){
+                $('html, body').animate({scrollTop: 0}, 600);
+                return false;
+            });
+            
+            $(window).scroll(function(){
+                if ($(this).scrollTop() > 200) {
+                    $('.back-to-top').fadeIn('slow');
+                } else {
+                    $('.back-to-top').fadeOut('slow');
+                }
+            });
+        });
+        
+        // Initialize
+        renderProducts();
+    </script>
+    <script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Login successful! (Demo)");
+
+    // Close modal
+    $('#loginModal').modal('hide');
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+
+  document.getElementById("showRegister").addEventListener("click", function(e){
+    e.preventDefault();
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+  });
+
+  document.getElementById("showLogin").addEventListener("click", function(e){
+    e.preventDefault();
+    registerForm.style.display = "none";
+    loginForm.style.display = "block";
+  });
+
+});
+</script>
+</body>
+</html>
